@@ -1,0 +1,43 @@
+1) install dependencies
+    - requirements.txt
+2) collect data via schwab api
+    - ./tools/UpdateTrainingData.py
+        - Currently writes new training data. Do I want it to update existing training data per symbol?
+    - ./tools/PlotTrainingData.py
+        -plots the time series data for a single ticker. 
+3) select model
+    - recurrent ppo with LSTM policy 
+    - https://sb3-contrib.readthedocs.io/en/master/guide/examples.html#recurrentppo
+    - https://sb3-contrib.readthedocs.io/en/master/modules/ppo_recurrent.html#
+    - needs further reading
+4) define environment
+    - phase 1
+        - 🎯 What skill should the agent learn?
+            - Forecast stock symbol prices
+        - 👀 What information does the agent need?
+            - historical stock prices
+        - 🎮 What actions can the agent take?
+            - predict new price
+        - 🏆 How do we measure success?
+            - error
+        - ⏰ When should episodes end?
+            - when training data is exhausted
+    - phase 2
+        - 🎯 What skill should the agent learn?
+            - make trade decisions
+        - 👀 What information does the agent need?
+            - historical stock prices
+            - sentiment analysis
+                - public opinion
+                - related news
+            - desired risk profile
+        - 🎮 What actions can the agent take?
+            - place a trade
+            - do nothing
+        - 🏆 How do we measure success?
+            - P/L
+        - ⏰ When should episodes end?
+            - bankrupt
+            - millionaire
+
+
