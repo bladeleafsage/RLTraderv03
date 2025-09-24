@@ -1,38 +1,88 @@
+RLTraderv.03 - in progress:
+    1) developing new indicators and preprocessing data
+        + read more about technical indicators in machine Learning
+            Technical indicator empowered intelligent strategies to predict stock trading signals - https://www.sciencedirect.com/science/article/pii/S2199853124001926
+            https://www.oxford-man.ox.ac.uk/wp-content/uploads/2020/06/Deep-Reinforcement-Learning-for-Trading.pdf
+        - split data into separate folders for better management
+        + update the date pull scripts to support upserts
+        - create a utility to add the VWAP
+            + Read more about VWAP 
+                https://www.investopedia.com/terms/v/vwap.asp
+        - create a utility to add the SMA
+            + Read more about SMA
+                https://www.investopedia.com/terms/s/sma.asp
+        - create a utility to add the EMA
+            + Read more about EMA
+        - create a utility to add the WMA
+            + Read more about WMA
+        + create a utility to add the RSI
+            + Read more about RSI
+        + create a utility to add the MACD
+            + Read more about MACD
+    2) Learning about other models 
+        + read about XGboost
+        + forest regression models
+    3) Improve analysis and visualization tools
+        - switched to plotly 
+        + determine how to make a more interactive plotly chart (drop down filters, etc)
+            https://dash.plotly.com/interactive-graphing
+
+
+References:
+    Htun, H. H., et al., Survey of feature selection and extraction techniques for stock market prediction, 2023. 
+    PMC
+
+    Singh, D., et al., Investigating the impact of data normalization methods on ..., 2020. 
+    ScienceDirect
+
+    Kim, Y.S., et al., Investigating the impact of data normalization methods on... (2025). 
+    ScienceDirect
+
+    Moreira, A., & Muir, T., Volatility Managed / volatility-scaling literature (NBER & follow-ups), 2016. 
+    NBER
+
+    Recent applied comparisons (arXiv / Elsevier): Assessing the Impact of Technical Indicators…; Data-driven insights from technical indicators… (2024–2025). 
+    arXiv
+
+
+
+
+
 RLTraderv.02 - completed
-Lessons learned: 
-    I was able to define a working training environment and develop tools to support the training process.
-    Training successfully executed within a reasonable time frame and generated a usable model. 
-    As with anything - there's levels to this. While training completed successfully the model performed poorly and predictions were consistently an order of magnitude larger than price moves.
-    I definitely got better at understanding the literature. 
-    Somethings to improve on by seeing what others have done:
-        - learn better feature design
-            - what technical indictors should I use besides raw price or price change
-            - different features may be better for different types of models
-            - how can I integrate news and fundamentals to extract signal
-            - should I look at different time horizons
-        - learn better feature normalization
-            - consider preprocessing the dataframes
-            - how do I get features all scaled to the right order of magnitude
-        - learn better reward functions
-            - consider integration of risk
-        - learn how to interpret training statistics and metrics
-            - both for the use case and for model training in general
-        - learn the tradeoffs of different model types and how to choose a model type
+    Lessons learned: 
+        I was able to define a working training environment and develop tools to support the training process.
+        Training successfully executed within a reasonable time frame and generated a usable model. 
+        As with anything - there's levels to this. While training completed successfully the model performed poorly and predictions were consistently an order of magnitude larger than price moves.
+        I definitely got better at understanding the literature. 
+        Somethings to improve on by seeing what others have done:
+            - learn better feature design
+                - what technical indictors should I use besides raw price or price change
+                - different features may be better for different types of models
+                - how can I integrate news and fundamentals to extract signal
+                - should I look at different time horizons
+            - learn better feature normalization
+                - consider preprocessing the dataframes
+                - how do I get features all scaled to the right order of magnitude
+            - learn better reward functions
+                - consider integration of risk
+            - learn how to interpret training statistics and metrics
+                - both for the use case and for model training in general
+            - learn the tradeoffs of different model types and how to choose a model type
 
 
-1) install dependencies
-    - requirements.txt
-2) collect data via schwab api
-    - ./tools/UpdateTrainingData.py
-        - Currently writes new training data. Do I want it to update existing training data per symbol?
-    - ./tools/PlotTrainingData.py
-        -plots the time series data for a single ticker. 
-3) select model
-    - recurrent ppo with LSTM policy 
-    - https://sb3-contrib.readthedocs.io/en/master/guide/examples.html#recurrentppo
-    - https://sb3-contrib.readthedocs.io/en/master/modules/ppo_recurrent.html#
-    - needs further reading
-4) define environment
+    1) install dependencies
+        - requirements.txt
+    2) collect data via schwab api
+        - ./tools/UpdateTrainingData.py
+            - Currently writes new training data. Do I want it to update existing training data per symbol?
+        - ./tools/PlotTrainingData.py
+            -plots the time series data for a single ticker. 
+    3) select model
+        - recurrent ppo with LSTM policy 
+        - https://sb3-contrib.readthedocs.io/en/master/guide/examples.html#recurrentppo
+        - https://sb3-contrib.readthedocs.io/en/master/modules/ppo_recurrent.html#
+        - needs further reading
+    4) define environment
     - phase 1
         - 🎯 What skill should the agent learn?
             - Forecast stock symbol prices
