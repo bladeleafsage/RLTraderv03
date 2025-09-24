@@ -1,3 +1,25 @@
+RLTraderv.02 - completed
+Lessons learned: 
+    I was able to define a working training environment and develop tools to support the training process.
+    Training successfully executed within a reasonable time frame and generated a usable model. 
+    As with anything - there's levels to this. While training completed successfully the model performed poorly and predictions were consistently an order of magnitude larger than price moves.
+    I definitely got better at understanding the literature. 
+    Somethings to improve on by seeing what others have done:
+        - learn better feature design
+            - what technical indictors should I use besides raw price or price change
+            - different features may be better for different types of models
+            - how can I integrate news and fundamentals to extract signal
+            - should I look at different time horizons
+        - learn better feature normalization
+            - consider preprocessing the dataframes
+            - how do I get features all scaled to the right order of magnitude
+        - learn better reward functions
+            - consider integration of risk
+        - learn how to interpret training statistics and metrics
+            - both for the use case and for model training in general
+        - learn the tradeoffs of different model types and how to choose a model type
+
+
 1) install dependencies
     - requirements.txt
 2) collect data via schwab api
